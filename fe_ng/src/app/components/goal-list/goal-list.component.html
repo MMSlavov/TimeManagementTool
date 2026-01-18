@@ -1,0 +1,10 @@
+<div class="goal-list">
+  <p *ngIf="goals.length === 0">No goals available. Please add a goal.</p>
+  <ul *ngIf="goals.length > 0">
+    <li *ngFor="let goal of goals">
+      <h3>{{ goal.title }}</h3>
+      <p>{{ goal.description }}</p>
+      <p>Status: {{ goal.status }}</p>
+    </li>
+  </ul>
+</div>

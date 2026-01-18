@@ -1,0 +1,385 @@
+.calendar-container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1e293b;
+}
+
+.btn-nav {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-nav:hover {
+  background: #e2e8f0;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day {
+  min-height: 120px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+  background: #ffffff;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.calendar-day.selected {
+  border: 2px solid #667eea;
+  background: #f0f4ff;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.calendar-day.empty {
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+}
+
+.calendar-day.today {
+  border: 2px solid #3b82f6;
+  background: #eff6ff;
+}
+
+.day-number {
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.calendar-day.today .day-number {
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+.day-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-pill {
+  background: #f8fafc;
+  border-left: 3px solid #64748b;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.task-pill:hover {
+  background: #f1f5f9;
+  transform: translateX(2px);
+}
+
+.task-pill.more-tasks {
+  background: #e0e7ff;
+  border-left-color: #667eea;
+  cursor: default;
+  justify-content: center;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.task-pill.more-tasks:hover {
+  background: #e0e7ff;
+  transform: none;
+}
+
+.task-pill-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1e293b;
+}
+
+.task-pill-duration {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    min-height: 80px;
+    padding: 4px;
+  }
+
+  .day-number {
+    font-size: 0.75rem;
+  }
+
+  .task-pill {
+    font-size: 0.65rem;
+    padding: 2px 4px;
+  }
+
+  .calendar-legend {
+    font-size: 0.75rem;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+
+.day-schedule {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.day-schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.day-schedule-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.day-schedule-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn-ai {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  flex: 1;
+}
+
+.btn-ai:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.btn-ai:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #64748b;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.btn-close:hover {
+  color: #1e293b;
+}
+
+.day-schedule-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-task-item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.schedule-task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.schedule-task-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.schedule-task-title {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.schedule-task-time {
+  font-size: 0.85rem;
+  color: #0891b2;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.schedule-task-priority {
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.schedule-task-description {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.schedule-task-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.schedule-task-duration {
+  margin: 4px 0 0;
+  color: #0891b2;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.no-tasks {
+  text-align: center;
+  color: #94a3b8;
+  padding: 20px;
+  font-size: 0.95rem;
+}
+/* Day View Styles */
+.calendar-container.day-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.day-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.day-view-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #1e293b;
+  flex: 1;
+  text-align: center;
+}
+
+.btn-back {
+  background: #f1f5f9;
+  color: #667eea;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  min-width: 120px;
+}
+
+.btn-back:hover {
+  background: #e0e7ff;
+  color: #5568d3;
+}
+
+.day-view-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.day-view-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Month View Styles */
+.calendar-container.month-view {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

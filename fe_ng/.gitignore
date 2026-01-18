@@ -1,0 +1,34 @@
+# Angular / Node project ignores
+
+# Build output
+/dist/
+/tmp/
+/out-tsc/
+/coverage/
+
+# Angular cache
+/.angular/cache/
+
+# Dependencies
+/node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript build info
+*.tsbuildinfo
+
+# OS / misc
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
