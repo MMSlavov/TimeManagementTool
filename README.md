@@ -89,43 +89,6 @@ TimeManagementTool/
 └── README.md
 ```
 
-## Current Status
-
-✅ **Sprint 0-2 Complete:**
-- Backend API with Goals and Tasks CRUD
-- SQLite database with SQLAlchemy
-- React frontend with goal creation and viewing
-- Basic UI components and styling
-- AI service integration (OpenAI/Anthropic)
-- AI-powered task generation from goals
-- Smart task prioritization and timeline suggestions
-
-🚧 **Coming Next (Sprint 3):**
-- Task scheduling and calendar view
-- Drag-and-drop task rescheduling
-- Progress tracking dashboard
-- Task completion workflow
-
-## API Endpoints
-
-### Goals
-- `GET /api/goals` - List all goals
-- `GET /api/goals/{id}` - Get goal with tasks
-- `POST /api/goals` - Create new goal
-- `PUT /api/goals/{id}` - Update goal
-- `DELETE /api/goals/{id}` - Delete goal
-
-### Tasks
-- `GET /api/tasks` - List all tasks
-- `GET /api/tasks/{id}` - Get task
-- `POST /api/tasks` - Create new task
-- `PUT /api/tasks/{id}` - Update task
-- `DELETE /api/tasks/{id}` - Delete task
-
-### AI Features
-- `POST /api/goals/{id}/generate-tasks` - Generate AI tasks for a goal
-- `POST /api/goals/{id}/regenerate-tasks` - Regenerate AI tasks
-
 ## Development
 
 ### Backend Development
@@ -140,15 +103,6 @@ uvicorn app.main:app --reload --port 8000
 cd frontend
 npm run dev
 ```
-
-### Database
-- SQLite database file: `backend/timemanager.db`
-- Automatically created on first run
-- View with any SQLite browser
-
-## Contributing
-
-This is a personal project following agile sprints. See individual README files in backend and frontend directories for detailed information.
 
 ## License
 

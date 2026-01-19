@@ -254,6 +254,41 @@
   padding: 12px;
   border-radius: 8px;
   border-left: 4px solid #667eea;
+  cursor: grab;
+  user-select: none;
+  position: relative;
+}
+
+.schedule-task-item:active {
+  cursor: grabbing;
+}
+
+.schedule-task-item.active-task {
+  background: #fff7ed;
+  border-left-color: #dc2626;
+  border: 2px solid #fca5a5;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.active-indicator {
+  background: #dc2626;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 .schedule-task-header {

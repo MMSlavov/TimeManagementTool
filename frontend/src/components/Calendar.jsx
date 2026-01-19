@@ -10,6 +10,8 @@ function Calendar({ refresh }) {
   const [selectedDate, setSelectedDate] = useState(null);
   const [viewMode, setViewMode] = useState('month'); // 'month' or 'day'
   const [generatingTasksForDay, setGeneratingTasksForDay] = useState(false);
+  const [draggedTask, setDraggedTask] = useState(null);
+  const [dragOverIndex, setDragOverIndex] = useState(null);
 
   useEffect(() => {
     fetchTasks();
@@ -75,6 +77,78 @@ function Calendar({ refresh }) {
     } catch {
       return null;
     }
+  };
+
+  const isTaskActive = (task) => {
+    if (!task.start_time || !task.end_time) return false;
+    
+    const now = new Date();
+    const [startHours, startMins] = task.start_time.split(':');
+    const [endHours, endMins] = task.end_time.split(':');
+    
+    const startTime = new Date();
+    startTime.setHours(parseInt(startHours), parseInt(startMins), 0);
+    
+    const endTime = new Date();
+    endTime.setHours(parseInt(endHours), parseInt(endMins), 0);
+    
+    return now >= startTime && now < endTime;
+  };
+
+  const handleDragStart = (e, task) => {
+    setDraggedTask(task);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleDragOver = (e, index) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    setDragOverIndex(index);
+  };
+
+  const handleDragLeave = () => {
+    setDragOverIndex(null);
+  };
+
+  const handleDrop = async (e, targetIndex, dayTasks) => {
+    e.preventDefault();
+    setDragOverIndex(null);
+    
+    if (!draggedTask) return;
+
+    const sourceIndex = dayTasks.findIndex(t => t.id === draggedTask.id);
+    if (sourceIndex === targetIndex) {
+      setDraggedTask(null);
+      return;
+    }
+
+    // Reorder tasks locally
+    const newTasks = [...dayTasks];
+    newTasks.splice(sourceIndex, 1);
+    newTasks.splice(targetIndex, 0, draggedTask);
+
+    // Update the order (you could add an order field in the backend)
+    setTasks(prevTasks => {
+      const updated = [...prevTasks];
+      const dateStr = selectedDate.toISOString().split('T')[0];
+      
+      const dateTaskIndices = updated
+        .map((t, i) => ({ index: i, task: t }))
+        .filter(({ task }) => {
+          if (!task.due_date) return false;
+          const taskDate = new Date(task.due_date).toISOString().split('T')[0];
+          return taskDate === dateStr;
+        })
+        .map(({ index }) => index);
+
+      newTasks.forEach((task, newIndex) => {
+        updated[dateTaskIndices[newIndex]] = task;
+      });
+
+      return updated;
+    });
+
+    setDraggedTask(null);
   };
 
   const handleDayClick = (date) => {
@@ -198,27 +272,38 @@ function Calendar({ refresh }) {
 
         <div className="day-view-tasks">
           {dayTasks.length > 0 ? (
-            dayTasks.map((task) => (
-              <div key={task.id} className="schedule-task-item">
-                <div className="schedule-task-header">
-                  <div className="schedule-task-title-group">
-                    <span className="schedule-task-title">{task.ai_generated && '🤖 '}{task.title}</span>
-                    {(task.start_time || task.end_time) && (
-                      <span className="schedule-task-time">
-                        {formatTime(task.start_time)} - {formatTime(task.end_time)}
-                      </span>
-                    )}
+            dayTasks.map((task, index) => {
+              const isActive = isTaskActive(task);
+              return (
+                <div 
+                  key={task.id} 
+                  className={`schedule-task-item ${isActive ? 'active-task' : ''}`}
+                  draggable
+                  onDragStart={(e) => handleDragStart(e, task)}
+                  onDragOver={(e) => handleDragOver(e, index)}
+                  onDragLeave={handleDragLeave}
+                  onDrop={(e) => handleDrop(e, index, dayTasks)}
+                  style={{
+                    opacity: dragOverIndex === index ? 0.5 : 1,
+                    transition: 'opacity 0.2s'
+                  }}
+                >
+                  {isActive && <div className="active-indicator">🔴 ACTIVE NOW</div>}
+                  <div className="schedule-task-header">
+                    <div className="schedule-task-title-group">
+                      <span className="schedule-task-title">{task.ai_generated && '🤖 '}{task.title}</span>
+                      {(task.start_time || task.end_time) && (
+                        <span className="schedule-task-time">
+                          {formatTime(task.start_time)} - {formatTime(task.end_time)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="schedule-task-priority" style={{ background: getPriorityColor(task.priority) }}>P{task.priority}</span>
                   </div>
-                  <span className="schedule-task-priority" style={{ background: getPriorityColor(task.priority) }}>P{task.priority}</span>
+                  {task.description && <p className="schedule-task-description">{task.description}</p>}
                 </div>
-                {task.description && <p className="schedule-task-description">{task.description}</p>}
-                <div className="schedule-task-footer">
-                  {task.estimated_duration_minutes && (
-                    <p className="schedule-task-duration">⏱️ {task.estimated_duration_minutes} minutes</p>
-                  )}
-                </div>
-              </div>
-            ))
+              );
+            })
           ) : (
             <p className="no-tasks">No tasks scheduled for this day</p>
           )}
